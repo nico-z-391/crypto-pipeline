@@ -1,0 +1,42 @@
+crypto-pipeline/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── features/
+│
+├── pipeline/
+│   ├── extract.py
+│   ├── transform.py
+│   └── features.py
+│
+├── ml/
+│   ├── train.py
+│   ├── predict.py
+│   └── model.pkl
+│
+├── db/
+│   └── database.py
+│
+├── logs/
+│   └── pipeline.log
+│
+├── notebooks/
+│   ├── eda.ipynb
+│   └── plots/
+│
+├── estructura.txt
+├── .env
+└── main.py
+
+
+si lo necesitas el orden de archivos de trabajo es asi:
+extract.py
+transform.py
+features.py
+train.py
+predict.py
+crear db en tu servidor de preferencia
+.env
+database.py
+main.py

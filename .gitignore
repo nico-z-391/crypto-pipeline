@@ -1,0 +1,28 @@
+# datos y logs
+data/
+logs/
+
+# credenciales
+.env
+
+# modelo entrenado (se regenera con train.py)
+ml/model.pkl
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/plots/
+
+# entornos virtuales
+venv/
+.venv/
+
+# IDEs
+.vscode/
+.idea/

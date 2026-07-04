@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS predictions (
+    id SERIAL PRIMARY KEY,
+    coin VARCHAR(20) NOT NULL,
+    predicted_at TIMESTAMP NOT NULL,
+    ultimo_precio FLOAT NOT NULL,
+    prediccion VARCHAR(10) NOT NULL,
+    probabilidad_sube FLOAT NOT NULL,
+    probabilidad_baja FLOAT NOT NULL,
+    actual_result VARCHAR(10) DEFAULT NULL
+);
+
+NOTA:
+en tu db de confianza, en este caso sera la db de postgre
+
+NOTA 2:
+esto evitara duplicicdad y eliminara en caso de ser necesario
+
+DELETE FROM predictions
+WHERE id NOT IN (
+    SELECT MIN(id)
+    FROM predictions
+    GROUP BY coin, predicted_at
+);
+
+ALTER TABLE predictions
+ADD CONSTRAINT unique_coin_predicted_at UNIQUE (coin, predicted_at);
